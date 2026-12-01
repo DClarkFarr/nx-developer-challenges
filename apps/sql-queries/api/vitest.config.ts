@@ -20,6 +20,6 @@ export default defineConfig({
     fileParallelism: false, // specs share one test database
     testTimeout: 20_000,
     hookTimeout: 30_000,
-    env: { DATABASE_URL: testUrl, SOLUTIONS: process.env['SOLUTIONS'] ?? '' },
+    env: { DATABASE_URL: testUrl, SEED_PROFILE: 'test', SOLUTIONS: process.env['SOLUTIONS'] ?? '' },
   },
 });

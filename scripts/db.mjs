@@ -1,9 +1,12 @@
 // Usage: node scripts/db.mjs push <app>
-// Pushes the Drizzle schema to <app>'s dev database and its *_test twin.
+// Creates the app's databases if missing (the docker init script only runs on a fresh volume),
+// then pushes the Drizzle schema to the dev database and its *_test twin.
 import { spawnSync } from 'node:child_process';
+import mysql from 'mysql2/promise';
 
 const APPS = {
   'sql-queries': { db: 'sqlq', config: 'apps/sql-queries/api/drizzle.config.ts' },
+  shop: { db: 'shop', config: 'apps/shop/api/drizzle.config.ts' },
 };
 const [cmd, app] = process.argv.slice(2);
 const cfg = APPS[app];
@@ -12,7 +15,13 @@ if (cmd !== 'push' || !cfg) {
   process.exit(1);
 }
 const base = process.env.MYSQL_URL_BASE ?? 'mysql://root:root@127.0.0.1:3307';
-for (const name of [cfg.db, `${cfg.db}_test`]) {
+const names = [cfg.db, `${cfg.db}_test`];
+
+const admin = await mysql.createConnection(base);
+for (const name of names) await admin.query(`CREATE DATABASE IF NOT EXISTS \`${name}\``);
+await admin.end();
+
+for (const name of names) {
   console.log(`\n→ drizzle-kit push → ${name}`);
   const r = spawnSync('npx', ['drizzle-kit', 'push', '--force', '--config', cfg.config], {
     stdio: 'inherit',

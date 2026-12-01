@@ -15,12 +15,12 @@ export function Panel(props: { title?: string; children: ReactNode; className?: 
   );
 }
 
-export type GridItem = { key: string | number; name: string; subtitle?: string; priceCents?: number; badge?: ReactNode };
+export type GridItem = { key: string | number; name: string; subtitle?: string; priceCents?: number; badge?: ReactNode; href?: string };
 
 export function ProductGrid({ items }: { items: GridItem[] }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {items.map((i) => <ProductCard key={i.key} name={i.name} subtitle={i.subtitle} priceCents={i.priceCents} badge={i.badge} />)}
+      {items.map((i) => <ProductCard key={i.key} name={i.name} subtitle={i.subtitle} priceCents={i.priceCents} badge={i.badge} href={i.href} />)}
     </div>
   );
 }

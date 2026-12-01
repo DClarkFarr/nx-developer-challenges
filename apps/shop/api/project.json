@@ -1,0 +1,18 @@
+{
+  "name": "shop-api",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/shop/api/src",
+  "projectType": "application",
+  "tags": ["app:shop"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": { "command": "tsx watch --tsconfig tsconfig.base.json apps/shop/api/src/main.ts" }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "vitest run --config apps/shop/api/vitest.config.ts" }
+    }
+  }
+}

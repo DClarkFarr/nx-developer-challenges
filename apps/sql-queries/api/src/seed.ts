@@ -1,6 +1,6 @@
 import {
   ALL_TABLES, categories, customers, dropAllViews, logs, orderItems, orders, products, runSeed,
-  transactions, variants, type Db, type SeedSpec,
+  seedBulk, transactions, variants, type Db, type SeedSpec,
 } from '@dc/db-core';
 import { db, pool } from './db';
 
@@ -73,6 +73,12 @@ async function seedData(d: Db) {
     { entityType: 'order', entityId: 1, action: 'placed', payload: { source: 'web' } },
     { entityType: 'order', entityId: 4, action: 'cancelled', payload: { reason: 'payment_failed' } },
   ]);
+
+  // The running app (profile "dev") also gets generated rows so pagination/search/reports have real volume.
+  // Specs run with SEED_PROFILE=test and only see the hand-made rows above.
+  if ((process.env['SEED_PROFILE'] ?? 'dev') === 'dev') {
+    await seedBulk(d, { products: 300, customers: 40, orders: 500, idStart: 1000 });
+  }
 }
 
 export const seedSpec: SeedSpec = {

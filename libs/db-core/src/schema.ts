@@ -8,6 +8,8 @@ export const customers = mysqlTable('customers', {
   id: int('id').autoincrement().primaryKey(),
   email: varchar('email', { length: 255 }).notNull().unique(),
   name: varchar('name', { length: 255 }).notNull(),
+  /** scrypt hash `salt:hash`; null for customers who cannot log in (e.g. bulk-generated shoppers) */
+  passwordHash: varchar('password_hash', { length: 255 }),
   createdAt: createdAt(),
 });
 
@@ -85,8 +87,33 @@ export const dailyVariantStats = mysqlTable(
   (t) => [uniqueIndex('uq_day_variant').on(t.day, t.variantId)],
 );
 
+export const carts = mysqlTable('carts', {
+  id: int('id').autoincrement().primaryKey(),
+  customerId: int('customer_id').notNull().unique().references(() => customers.id),
+  createdAt: createdAt(),
+});
+
+export const cartItems = mysqlTable(
+  'cart_items',
+  {
+    id: int('id').autoincrement().primaryKey(),
+    cartId: int('cart_id').notNull().references(() => carts.id),
+    variantId: int('variant_id').notNull().references(() => variants.id),
+    quantity: int('quantity').notNull(),
+  },
+  (t) => [uniqueIndex('uq_cart_variant').on(t.cartId, t.variantId)],
+);
+
+/** Opaque bearer-token sessions; only the SHA-256 of the token is stored. */
+export const sessions = mysqlTable('sessions', {
+  tokenHash: varchar('token_hash', { length: 64 }).primaryKey(),
+  customerId: int('customer_id').notNull().references(() => customers.id),
+  expiresAt: datetime('expires_at', { mode: 'string' }).notNull(),
+  createdAt: createdAt(),
+});
+
 /** Every table in the base schema, children first (handy for truncation lists). */
 export const ALL_TABLES = [
-  'daily_variant_stats', 'logs', 'transactions', 'order_items', 'orders',
+  'cart_items', 'carts', 'sessions', 'daily_variant_stats', 'logs', 'transactions', 'order_items', 'orders',
   'variants', 'products', 'categories', 'customers',
 ] as const;

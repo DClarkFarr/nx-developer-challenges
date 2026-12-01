@@ -3,9 +3,9 @@ import { formatCents } from './cn';
 
 const hue = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 
-export function ProductCard(props: { name: string; subtitle?: string; priceCents?: number; badge?: ReactNode }) {
+export function ProductCard(props: { name: string; subtitle?: string; priceCents?: number; badge?: ReactNode; href?: string }) {
   const h = hue(props.name);
-  return (
+  const card = (
     <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md">
       <div
         className="aspect-[4/3]"
@@ -21,4 +21,5 @@ export function ProductCard(props: { name: string; subtitle?: string; priceCents
       </div>
     </article>
   );
+  return props.href ? <a href={props.href} className="block">{card}</a> : card;
 }

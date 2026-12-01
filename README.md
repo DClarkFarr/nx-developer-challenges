@@ -6,6 +6,7 @@ web + API, its own MySQL database, its own seed/reset rules. They share only lib
 
 ```
 apps/
+  shop/{api,web}            ✅ COMPLETE reference store: register/login, cart, checkout, orders (no TODOs)
   sql-queries/{api,web}     ✅ read-side SQL (9 challenges, raw SQL + Drizzle forms)
   sql-transactions/         ⏳ rollback, row locking, optimistic updates, upserts, idempotency
   sql-performance/          ⏳ large tables: indexing, EXPLAIN, query-time budgets (persistent data)
@@ -31,6 +32,28 @@ npm run challenge:sql-queries    # run all specs (they fail until you implement 
 Open http://localhost:4200. Each page is backed by one function that starts as `todo(...)`; the page
 shows a "Challenge not implemented" banner until you implement it. Use the **raw / drizzle** switch in
 the header to choose which form the pages call.
+
+## The working shop (apps/shop)
+
+A finished e-commerce site you can actually use, and the reference backend that later apps
+(react-frontend, node-backend, sql-transactions) build on or consume.
+
+```bash
+npm run setup:shop      # creates + migrates the `shop` / `shop_test` databases
+npm run dev:shop        # API :3340 (re-seeds on every start; KEEP_DATA=1 keeps data) + web :4210
+npm run test:shop       # specs: auth, cart, checkout rollback, idempotency, oversell race
+```
+
+Demo login: `ada@example.com` / `password123`, or register. The dev database has ~150 generated products
+(12 per page → many pages), so pagination, search and category filters are real.
+
+| Endpoint | |
+|---|---|
+| `POST /api/auth/register`, `/login`, `/logout`, `GET /api/me` | scrypt-hashed passwords, opaque bearer sessions (only the token's SHA-256 is stored) |
+| `GET /api/categories`, `/products?limit&cursor&categoryId&q`, `/products/:id` | public; keyset pagination |
+| `GET/POST/PATCH/DELETE /api/cart…` | per-customer cart, atomic upsert |
+| `POST /api/checkout` (+ `Idempotency-Key` header) | ONE DB transaction: lock variants `FOR UPDATE` in id order → check stock → decrement → charge → order + items + transaction + log → clear cart. Any failure rolls back everything. Card `4000 0000 0000 0002` is declined. |
+| `GET /api/orders`, `/orders/:id` | the logged-in customer's orders |
 
 ## Working on a challenge
 
@@ -60,6 +83,12 @@ npm run reset:sql-queries         # re-seed transient data
 npm run reset:sql-queries:hard    # wipe everything and re-seed
 ```
 The header "Reset" button calls `POST /api/admin/reset`.
+
+> After pulling these changes re-run `npm run setup:sql-queries`: the shared schema gained
+> `customers.password_hash`, `carts`, `cart_items` and `sessions`.
+>
+> **Seed profiles:** the running apps use the `dev` profile (hand-made rows + generated bulk data). Specs set
+> `SEED_PROFILE=test` and see only the small deterministic rows their assertions are written against.
 
 ## Not yet verified
 

@@ -11,7 +11,11 @@
     "reset:sql-queries": "tsx apps/sql-queries/api/src/cli.ts reset",
     "reset:sql-queries:hard": "tsx apps/sql-queries/api/src/cli.ts reset --hard",
     "challenge:sql-queries": "vitest run --config apps/sql-queries/api/vitest.config.ts",
-    "challenge:sql-queries:solutions": "SOLUTIONS=1 vitest run --config apps/sql-queries/api/vitest.config.ts"
+    "challenge:sql-queries:solutions": "SOLUTIONS=1 vitest run --config apps/sql-queries/api/vitest.config.ts",
+    "setup:shop": "npm run db:up && node scripts/db.mjs push shop",
+    "dev:shop": "nx run-many -t serve -p shop-api shop-web --parallel=2",
+    "reset:shop": "tsx apps/shop/api/src/cli.ts reset",
+    "test:shop": "vitest run --config apps/shop/api/vitest.config.ts"
   },
   "dependencies": {
     "drizzle-orm": "^0.44.0",
