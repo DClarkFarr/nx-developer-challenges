@@ -1,0 +1,7 @@
+@import "tailwindcss";
+/* Tailwind must also scan the shared UI library that lives outside this app */
+@source "../../../../libs/ui/src";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}

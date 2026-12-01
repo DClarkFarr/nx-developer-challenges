@@ -1,0 +1,22 @@
+{
+  "name": "sql-queries-api",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/sql-queries/api/src",
+  "projectType": "application",
+  "tags": ["app:sql-queries"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": { "command": "tsx watch --tsconfig tsconfig.base.json apps/sql-queries/api/src/main.ts" }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "vitest run --config apps/sql-queries/api/vitest.config.ts" }
+    },
+    "verify-solutions": {
+      "executor": "nx:run-commands",
+      "options": { "command": "vitest run --config apps/sql-queries/api/vitest.config.ts", "env": { "SOLUTIONS": "1" } }
+    }
+  }
+}

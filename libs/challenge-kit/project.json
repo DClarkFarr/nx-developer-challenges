@@ -1,0 +1,7 @@
+{
+  "name": "challenge-kit",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/challenge-kit/src",
+  "projectType": "library",
+  "tags": []
+}
