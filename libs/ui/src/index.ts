@@ -5,3 +5,6 @@ export * from './ProductCard';
 export * from './AppShell';
 export * from './ChallengeBanner';
 export * from './DataTable';
+export * from './Slot';
+export * from './Storefront';
+export * from './challengeClient';

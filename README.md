@@ -14,7 +14,9 @@ apps/
 libs/
   db-core/        Drizzle base schema, createDb(url), seed framework (transient vs persistent tables)
   challenge-kit/  TODO errors, describeForms/useSeedHooks vitest helpers
-  ui/             Tailwind storefront components (AppShell, ProductCard, DataTable, ChallengeBanner…)
+  ui/             Tailwind storefront kit: AppShell, ProductGrid, CategoryPage/CategoryNav, OrderHistory,
+                  ProductDetail, CartPanel, DataTable + Slot (loading / "challenge not implemented" / error)
+                  and the shared challenge client (useChallenge)
 ```
 
 ## First run (sql-queries)

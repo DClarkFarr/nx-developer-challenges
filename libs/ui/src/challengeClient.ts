@@ -1,14 +1,21 @@
 import { useEffect, useState } from 'react';
 
+/**
+ * Client side of the contract every challenge-app API implements:
+ *   GET /api/challenges/:slug?form=raw|drizzle&…  →  200 data | 501 { title, message, readme } | 4xx/5xx { message }
+ * Shared so every app's storefront shows unfinished challenges identically.
+ */
 export type Form = 'raw' | 'drizzle';
 export type TodoInfo = { challenge: string; title: string; message: string; readme?: string };
-export type Result<T> =
+export type ViewState<T> =
   | { state: 'loading' }
   | { state: 'ok'; data: T }
   | { state: 'todo'; info: TodoInfo }
   | { state: 'error'; message: string };
 
-export async function callChallenge<T>(slug: string, params: Record<string, string | number | undefined>, form: Form): Promise<Result<T>> {
+type Params = Record<string, string | number | undefined>;
+
+export async function callChallenge<T>(slug: string, params: Params, form: Form): Promise<ViewState<T>> {
   const qs = new URLSearchParams({ form });
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') qs.set(k, String(v));
   try {
@@ -22,9 +29,9 @@ export async function callChallenge<T>(slug: string, params: Record<string, stri
   }
 }
 
-export function useChallenge<T>(slug: string, params: Record<string, string | number | undefined>, form: Form, reloadKey = 0): Result<T> {
-  const [result, setResult] = useState<Result<T>>({ state: 'loading' });
-  const key = JSON.stringify([slug, params, form, reloadKey]);
+export function useChallenge<T>(slug: string, params: Params, form: Form): ViewState<T> {
+  const [result, setResult] = useState<ViewState<T>>({ state: 'loading' });
+  const key = JSON.stringify([slug, params, form]);
   useEffect(() => {
     let cancelled = false;
     setResult({ state: 'loading' });

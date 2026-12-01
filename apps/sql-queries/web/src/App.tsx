@@ -1,17 +1,17 @@
-import { AppShell, Button, type NavItem } from '@dc/ui';
+import { AppShell, Button, type Form, type NavItem } from '@dc/ui';
 import { useCallback, useEffect, useState } from 'react';
-import type { Form } from './api';
-import { Catalog, Home, Search, TablePage, type ChallengeMeta } from './pages';
+import { BestSellers, Catalog, Home, Orders, Search, TablePage, Unsold, type ChallengeMeta } from './pages';
 
+// Storefront pages first, then admin reports.
 const NAV: { slug: string; label: string }[] = [
+  { slug: 'catalog', label: 'Catalog' },
+  { slug: 'search', label: 'Search' },
+  { slug: 'best-sellers', label: 'Best sellers' },
   { slug: 'order-lines', label: 'Orders' },
   { slug: 'unsold-products', label: 'Unsold' },
   { slug: 'customer-revenue', label: 'Customers' },
-  { slug: 'catalog', label: 'Catalog' },
-  { slug: 'search', label: 'Search' },
   { slug: 'latest-orders', label: 'Latest' },
   { slug: 'categories', label: 'Categories' },
-  { slug: 'best-sellers', label: 'Best sellers' },
   { slug: 'revenue', label: 'Revenue' },
 ];
 
@@ -64,15 +64,15 @@ export function App() {
 
   let page;
   switch (route) {
-    case 'order-lines': page = <TablePage slug="order-lines" title="Paid orders" blurb="One row per line item of every paid order." form={form} />; break;
-    case 'unsold-products': page = <TablePage slug="unsold-products" title="Unsold products" blurb="Products that have never appeared in any order." form={form} />; break;
-    case 'customer-revenue': page = <TablePage slug="customer-revenue" title="Customer revenue" blurb="Net of succeeded charges and refunds, including customers with no orders." form={form} />; break;
     case 'catalog': page = <Catalog form={form} />; break;
     case 'search': page = <Search form={form} />; break;
-    case 'latest-orders': page = <TablePage slug="latest-orders" title="Latest order per customer" blurb="The most recent order of each customer." form={form} />; break;
-    case 'categories': page = <TablePage slug="categories" title="Category tree" blurb="Everything under Apparel, with depth." form={form} params={{ rootId: 1 }} />; break;
-    case 'best-sellers': page = <TablePage slug="best-sellers" title="Best sellers" blurb="Top 2 variants per category by units sold (cancelled orders ignored)." form={form} />; break;
-    case 'revenue': page = <TablePage slug="revenue" title="Monthly revenue" blurb="Read from the v_monthly_revenue view." form={form} />; break;
+    case 'best-sellers': page = <BestSellers form={form} />; break;
+    case 'order-lines': page = <Orders form={form} />; break;
+    case 'unsold-products': page = <Unsold form={form} />; break;
+    case 'customer-revenue': page = <TablePage slug="customer-revenue" title="Customer revenue" blurb="Admin report: net of succeeded charges and refunds, including customers with no orders." form={form} />; break;
+    case 'latest-orders': page = <TablePage slug="latest-orders" title="Latest order per customer" blurb="Admin report: the most recent order of each customer." form={form} />; break;
+    case 'categories': page = <TablePage slug="categories" title="Category tree" blurb="Admin report: everything under Apparel, with depth." form={form} params={{ rootId: 1 }} />; break;
+    case 'revenue': page = <TablePage slug="revenue" title="Monthly revenue" blurb="Admin report read from the v_monthly_revenue view." form={form} />; break;
     default: page = <Home board={board} onReset={reset} />;
   }
 
