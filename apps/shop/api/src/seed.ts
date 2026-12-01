@@ -34,7 +34,7 @@ async function seedData(d: Db) {
   }
 }
 
-/** Everything is transient: data is rebuilt on each start. Set KEEP_DATA=1 to skip the reset. */
+/** Transient = wiped on every reseed. The API only reseeds when the DB is empty or RESET_DATA=1 (see main.ts). */
 export const seedSpec: SeedSpec = {
   app: 'shop', version: 1, transient: [...ALL_TABLES], persistent: [], seedTransient: seedData,
 };

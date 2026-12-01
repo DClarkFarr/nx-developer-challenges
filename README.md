@@ -40,7 +40,8 @@ A finished e-commerce site you can actually use, and the reference backend that 
 
 ```bash
 npm run setup:shop      # creates + migrates the `shop` / `shop_test` databases
-npm run dev:shop        # API :3340 (re-seeds on every start; KEEP_DATA=1 keeps data) + web :4210
+npm run dev:shop        # API :3340 + web :4210. Data is kept between restarts; seeded only when empty
+npm run reset:shop      # wipe + reseed (or start with RESET_DATA=1)
 npm run test:shop       # specs: auth, cart, checkout rollback, idempotency, oversell race
 ```
 
