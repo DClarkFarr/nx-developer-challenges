@@ -7,6 +7,7 @@ import mysql from 'mysql2/promise';
 const APPS = {
   'sql-queries': { db: 'sqlq', config: 'apps/sql-queries/api/drizzle.config.ts' },
   shop: { db: 'shop', config: 'apps/shop/api/drizzle.config.ts' },
+  'sql-transactions': { db: 'sqltx', config: 'apps/sql-transactions/api/drizzle.config.ts' },
 };
 const [cmd, app] = process.argv.slice(2);
 const cfg = APPS[app];

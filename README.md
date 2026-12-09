@@ -8,7 +8,7 @@ web + API, its own MySQL database, its own seed/reset rules. They share only lib
 apps/
   shop/{api,web}            ✅ COMPLETE reference store: register/login, cart, checkout, orders (no TODOs)
   sql-queries/{api,web}     ✅ read-side SQL (9 challenges, raw SQL + Drizzle forms)
-  sql-transactions/         ⏳ rollback, row locking, optimistic updates, upserts, idempotency
+  sql-transactions/{api,web} ✅ write-side SQL (8 challenges: rollback, locking, optimistic, upsert, idempotency, deadlock, SKIP LOCKED, isolation)
   sql-performance/          ⏳ large tables: indexing, EXPLAIN, query-time budgets (persistent data)
   node-backend/             ⏳ cursor/JWT tokens, response caching, If-Match, rate limiting
   react-frontend/           ⏳ hooks, re-renders, optimistic UI, races
@@ -32,6 +32,33 @@ npm run challenge:sql-queries    # run all specs (they fail until you implement 
 Open http://localhost:4200. Each page is backed by one function that starts as `todo(...)`; the page
 shows a "Challenge not implemented" banner until you implement it. Use the **raw / drizzle** switch in
 the header to choose which form the pages call.
+
+## Ports & databases
+
+| App | API | Web | Database |
+|---|---|---|---|
+| sql-queries | 3333 | 4200 | `sqlq` |
+| shop (finished reference store) | 3340 | 4210 | `shop` |
+| sql-transactions | 3350 | 4220 | `sqltx` |
+| sql-performance (planned) | 3360 | 4230 | `sqlperf` |
+| node-backend (planned) | 3370 | 4240 | `nodeb` |
+| react-frontend (planned) | 3380 | 4250 | — |
+
+Each app also has a `*_test` database used only by its specs.
+
+## sql-transactions (write-side SQL)
+
+```bash
+npm run setup:sql-transactions     # create + migrate sqltx / sqltx_test
+npm run dev:sql-transactions       # API :3350 (reseeds on every start) + web :4220
+npm run challenge:sql-transactions -- 02-          # run one challenge's spec
+npm run challenge:sql-transactions:solutions       # check the reference solutions
+```
+
+Checkout is a real page backed by challenge 01. Every other challenge is a **lab** page: it fires a concurrent
+scenario (e.g. 8 buyers for 2 items) at MySQL and shows PASSED/FAILED with the evidence. Four challenges start as
+TODOs (01 place order, 03 optimistic update, 04 upsert, 05 idempotent payment). Four **start with a bug you must find
+and fix** (02 oversell, 06 deadlock, 07 SKIP LOCKED queue, 08 snapshot read). Each README opens with the concepts.
 
 ## The working shop (apps/shop)
 

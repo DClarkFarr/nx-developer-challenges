@@ -1,0 +1,22 @@
+{
+  "name": "sql-transactions-api",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/sql-transactions/api/src",
+  "projectType": "application",
+  "tags": ["app:sql-transactions"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": { "command": "tsx watch --tsconfig tsconfig.base.json apps/sql-transactions/api/src/main.ts" }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "vitest run --config apps/sql-transactions/api/vitest.config.ts" }
+    },
+    "verify-solutions": {
+      "executor": "nx:run-commands",
+      "options": { "command": "vitest run --config apps/sql-transactions/api/vitest.config.ts", "env": { "SOLUTIONS": "1" } }
+    }
+  }
+}

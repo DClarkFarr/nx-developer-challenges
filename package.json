@@ -15,7 +15,12 @@
     "setup:shop": "npm run db:up && node scripts/db.mjs push shop",
     "dev:shop": "nx run-many -t serve -p shop-api shop-web --parallel=2",
     "reset:shop": "tsx apps/shop/api/src/cli.ts reset",
-    "test:shop": "vitest run --config apps/shop/api/vitest.config.ts"
+    "test:shop": "vitest run --config apps/shop/api/vitest.config.ts",
+    "setup:sql-transactions": "npm run db:up && node scripts/db.mjs push sql-transactions",
+    "dev:sql-transactions": "nx run-many -t serve -p sql-transactions-api sql-transactions-web --parallel=2",
+    "reset:sql-transactions": "tsx apps/sql-transactions/api/src/cli.ts reset",
+    "challenge:sql-transactions": "vitest run --config apps/sql-transactions/api/vitest.config.ts",
+    "challenge:sql-transactions:solutions": "SOLUTIONS=1 vitest run --config apps/sql-transactions/api/vitest.config.ts"
   },
   "dependencies": {
     "drizzle-orm": "^0.44.0",
