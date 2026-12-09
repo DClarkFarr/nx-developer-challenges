@@ -20,7 +20,13 @@
     "dev:sql-transactions": "nx run-many -t serve -p sql-transactions-api sql-transactions-web --parallel=2",
     "reset:sql-transactions": "tsx apps/sql-transactions/api/src/cli.ts reset",
     "challenge:sql-transactions": "vitest run --config apps/sql-transactions/api/vitest.config.ts",
-    "challenge:sql-transactions:solutions": "SOLUTIONS=1 vitest run --config apps/sql-transactions/api/vitest.config.ts"
+    "challenge:sql-transactions:solutions": "SOLUTIONS=1 vitest run --config apps/sql-transactions/api/vitest.config.ts",
+    "setup:sql-performance": "npm run db:up && node scripts/db.mjs push sql-performance",
+    "dev:sql-performance": "nx run-many -t serve -p sql-performance-api sql-performance-web --parallel=2",
+    "reset:sql-performance": "tsx apps/sql-performance/api/src/cli.ts reset",
+    "reset:sql-performance:hard": "tsx apps/sql-performance/api/src/cli.ts reset --hard",
+    "challenge:sql-performance": "vitest run --config apps/sql-performance/api/vitest.config.ts",
+    "challenge:sql-performance:solutions": "SOLUTIONS=1 vitest run --config apps/sql-performance/api/vitest.config.ts"
   },
   "dependencies": {
     "drizzle-orm": "^0.44.0",

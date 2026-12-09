@@ -9,7 +9,7 @@ apps/
   shop/{api,web}            ✅ COMPLETE reference store: register/login, cart, checkout, orders (no TODOs)
   sql-queries/{api,web}     ✅ read-side SQL (9 challenges, raw SQL + Drizzle forms)
   sql-transactions/{api,web} ✅ write-side SQL (8 challenges: rollback, locking, optimistic, upsert, idempotency, deadlock, SKIP LOCKED, isolation)
-  sql-performance/          ⏳ large tables: indexing, EXPLAIN, query-time budgets (persistent data)
+  sql-performance/{api,web} ✅ large persistent tables (1M order lines/logs): indexing, EXPLAIN, N+1, summary tables (8 challenges)
   node-backend/             ⏳ cursor/JWT tokens, response caching, If-Match, rate limiting
   react-frontend/           ⏳ hooks, re-renders, optimistic UI, races
 libs/
@@ -40,7 +40,7 @@ the header to choose which form the pages call.
 | sql-queries | 3333 | 4200 | `sqlq` |
 | shop (finished reference store) | 3340 | 4210 | `shop` |
 | sql-transactions | 3350 | 4220 | `sqltx` |
-| sql-performance (planned) | 3360 | 4230 | `sqlperf` |
+| sql-performance | 3360 | 4230 | `sqlperf` |
 | node-backend (planned) | 3370 | 4240 | `nodeb` |
 | react-frontend (planned) | 3380 | 4250 | — |
 
@@ -59,6 +59,25 @@ Checkout is a real page backed by challenge 01. Every other challenge is a **lab
 scenario (e.g. 8 buyers for 2 items) at MySQL and shows PASSED/FAILED with the evidence. Four challenges start as
 TODOs (01 place order, 03 optimistic update, 04 upsert, 05 idempotent payment). Four **start with a bug you must find
 and fix** (02 oversell, 06 deadlock, 07 SKIP LOCKED queue, 08 snapshot read). Each README opens with the concepts.
+
+## sql-performance (large tables, indexing, query tuning)
+
+```bash
+npm run setup:sql-performance      # create + migrate sqlperf / sqlperf_test
+npm run dev:sql-performance        # API :3360 + web :4230. FIRST start generates ~2.5M rows (a minute or two); later starts are instant
+npm run challenge:sql-performance -- 02-           # run one challenge's spec (first run seeds sqlperf_test: ~600k rows)
+npm run challenge:sql-performance:solutions        # check the reference solutions
+npm run reset:sql-performance                      # drop your indexes + clear summary table (big tables kept)
+npm run reset:sql-performance:hard                 # regenerate every large table
+```
+
+Data here is **persistent**: it is generated once (set-based `INSERT … SELECT`, tracked in `_seed_meta`) and survives
+restarts, so your indexes survive too. Every challenge starts **correct but slow** (except 07, a TODO). You fix it by
+declaring indexes in the `indexes` array of `challenge.ts` (names must start `idx_`/`ft_`; each Run syncs the database to
+exactly what you declare) and/or rewriting the query. Speed is judged by **rows read** (`Handler_read_*`), not wall-clock time,
+so results are deterministic; the lab page also shows milliseconds and the `EXPLAIN` facts (access type, key, covering, filesort).
+Challenges: 01 missing index · 02 column order · 03 covering index · 04 FULLTEXT search · 05 N+1 · 06 sargable predicates ·
+07 summary table · 08 index budget (2 queries, ≤ 2 indexes).
 
 ## The working shop (apps/shop)
 
