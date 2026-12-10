@@ -142,3 +142,7 @@ The header "Reset" button calls `POST /api/admin/reset`.
 This scaffold was written without network access, so `npm install`, the TypeScript compiler, Docker and
 the specs have **not been run**. Files were syntax-checked only. Expect to fix a few things on first run
 (dependency versions in `package.json` are caret ranges chosen from memory).
+
+
+## USE Docker MYSQL
+`docker compose exec mysql mysql -uroot -proot sqlq`
